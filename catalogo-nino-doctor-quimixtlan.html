@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Farmacia Niño Doctor Quimixtlán | Servicio 24 Hrs</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --accent: #e11d48;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.25rem;
+    }
+    .brand-text h1 { font-size: 1.1rem; font-weight: 800; line-height: 1.1; color: var(--primary-dark); }
+    .brand-text span { font-size: 0.78rem; color: var(--muted); }
+    .nav-actions { display: flex; align-items: center; gap: 0.6rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.55rem 1rem;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: #fff; color: var(--text); border-color: var(--border); }
+    .btn-outline:hover { background: #f1f5f9; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { opacity: 0.92; }
+    .cart-badge {
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+    }
+
+    /* Hero */
+    .hero {
+      background: linear-gradient(135deg, #0f766e 0%, #0d9488 60%, #14b8a6 100%);
+      color: #fff;
+      padding: 3rem 1.25rem 2.5rem;
+    }
+    .hero-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    .hero h2 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); font-weight: 800; line-height: 1.15; margin-bottom: 0.75rem; }
+    .hero p { font-size: 1rem; opacity: 0.92; max-width: 560px; margin-bottom: 1.25rem; }
+    .hero-card {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      backdrop-filter: blur(6px);
+    }
+    .hero-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .hero-card p { font-size: 0.9rem; margin-bottom: 0.4rem; }
+
+    /* Container */
+    .container { max-width: 1200px; margin: 0 auto; padding: 2rem 1.25rem; }
+    .section-title { font-size: 1.4rem; font-weight: 800; margin-bottom: 1rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; }
+
+    /* Editor Bar */
+    .editor-bar {
+      display: none;
+      background: #fffbeb;
+      border-bottom: 2px solid #f59e0b;
+      padding: 0.75rem 1.25rem;
+    }
+    body.editing .editor-bar { display: block; }
+    .editor-bar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      color: #92400e;
+    }
+
+    /* Controls */
+    .controls {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+    }
+    .search-input {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.65rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    .cat-pills {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+    .pill {
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Product Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(15,23,42,0.06); }
+    .card-img { width: 100%; height: 110px; object-fit: cover; border-radius: 10px; background: #f1f5f9; border: 1px solid var(--border); margin-bottom: 0.55rem; }
+    .card-cat {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: var(--primary-light);
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      margin-bottom: 0.4rem;
+    }
+    .card-title { font-size: 0.92rem; font-weight: 600; line-height: 1.3; color: var(--text); }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-top: auto; }
+    .price { font-size: 1.15rem; font-weight: 800; color: var(--primary-dark); }
+    .edit-controls { display: none; gap: 0.4rem; margin-top: 0.4rem; }
+    body.editing .edit-controls { display: flex; }
+
+    /* Cart Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15,23,42,0.45);
+      z-index: 50;
+      display: none;
+    }
+    .drawer-backdrop.open { display: block; }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(400px, 100%);
+      height: 100vh;
+      background: #fff;
+      z-index: 60;
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head { padding: 1rem 1.25rem; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .drawer-body { flex: 1; overflow-y: auto; padding: 1rem 1.25rem; }
+    .drawer-foot { padding: 1rem 1.25rem; border-top: 1px solid var(--border); background: #f8fafc; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.65rem 0; border-bottom: 1px solid var(--border); }
+    .qty-ctrl { display: flex; align-items: center; gap: 0.35rem; }
+    .qty-btn { width: 26px; height: 26px; border: 1px solid var(--border); background: #fff; border-radius: 6px; cursor: pointer; font-weight: 700; }
+
+    /* Footer */
+    footer { background: #0f172a; color: #cbd5e1; padding: 2rem 1.25rem; margin-top: 3rem; font-size: 0.88rem; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+
+    /* Modal */
+    .modal-bg { position: fixed; inset: 0; background: rgba(15,23,42,0.5); z-index: 70; display: none; place-items: center; padding: 1rem; }
+    .modal-bg.open { display: grid; }
+    .modal { background: #fff; border-radius: var(--radius); width: min(460px, 100%); padding: 1.5rem; }
+    .form-group { margin-bottom: 0.85rem; }
+    .form-group label { display: block; font-size: 0.83rem; font-weight: 600; margin-bottom: 0.25rem; }
+    .form-group input, .form-group select { width: 100%; padding: 0.55rem 0.75rem; border: 1px solid var(--border); border-radius: 8px; font-size: 0.92rem; }
+
+    @media (max-width: 768px) {
+      .hero-inner { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="editor-bar">
+    <div class="editor-bar-inner">
+      <span><strong>Modo Editor activo:</strong> Agrega, edita o elimina productos. Para publicar cambios en GitHub Pages, usa <em>Exportar index.html</em> o <em>Exportar JSON</em>.</span>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="openProductModal()">+ Nuevo producto</button>
+        <button class="btn btn-outline" onclick="exportCatalogJSON()">Exportar JSON</button>
+        <button class="btn btn-outline" onclick="exportUpdatedHTML()">Exportar index.html</button>
+        <button class="btn btn-outline" onclick="resetCatalog()">Restaurar original</button>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="nav-wrap">
+      <a class="brand" href="#">
+        <div class="brand-icon">+</div>
+        <div class="brand-text">
+          <h1 id="storeName">Farmacia Niño Doctor Quimixtlán</h1>
+          <span id="storeLoc">Quimixtlán, Puebla · 24 Hrs</span>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <button class="btn btn-outline" id="toggleEditBtn" onclick="toggleEditMode()">Modo Editor</button>
+        <button class="btn btn-primary" onclick="openCart()">Carrito <span class="cart-badge" id="cartCount">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <div>
+        <h2>Tu salud y bienestar, al alcance de tu familia en Quimixtlán</h2>
+        <p>Consulta nuestro catálogo actualizado de medicamentos, material de curación, productos para bebé e higiene personal. Arma tu pedido y envíalo directo por WhatsApp.</p>
+        <a href="#catalogo" class="btn" style="background:#fff; color:#0f766e;">Ver catálogo completo</a>
+      </div>
+      <div class="hero-card">
+        <h3>Promociones Dic 2026 – Ene 2027</h3>
+        <p>• Días temáticos de descuento en medicamentos de temporada y antigripales.</p>
+        <p>• Paquetes de cuidado familiar y sueros orales.</p>
+        <p><strong>Horario:</strong> Atención 24 hrs (Lunes a Domingo)</p>
+      </div>
+    </div>
+  </section>
+
+  <main class="container" id="catalogo">
+    <div class="section-title">
+      <span>Catálogo de Productos</span>
+      <span id="resultCount" style="font-size:0.9rem; font-weight:500; color:var(--muted);"></span>
+    </div>
+
+    <div class="controls">
+      <input type="text" id="searchInput" class="search-input" placeholder="Buscar por nombre (ej. Paracetamol, Electrolit, Amoxicilina, Leche Nan)..." oninput="renderProducts()" />
+    </div>
+
+    <div class="cat-pills" id="catPills"></div>
+    <div class="grid" id="productGrid"></div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong style="color:#fff;">Farmacia Niño Doctor</strong><br />
+        Quimixtlán, Puebla, México
+      </div>
+      <div>
+        Pedidos por WhatsApp listos para entrega en mostrador.<br />
+        Sitio estático compatible con GitHub Pages.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart Drawer -->
+  <div class="drawer-backdrop" id="backdrop" onclick="closeCart()"></div>
+  <aside class="drawer" id="cartDrawer">
+    <div class="drawer-head">
+      <h3>Tu Pedido</h3>
+      <button class="btn btn-outline" onclick="closeCart()">✕</button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-foot">
+      <div style="display:flex; justify-content:space-between; font-weight:800; font-size:1.1rem; margin-bottom:0.75rem;">
+        <span>Total estimado</span>
+        <span id="cartTotal">$0.00</span>
+      </div>
+      <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="sendWhatsApp()">Enviar pedido por WhatsApp</button>
+    </div>
+  </aside>
+
+  <!-- Product Modal -->
+  <div class="modal-bg" id="productModal">
+    <div class="modal">
+      <h3 id="modalTitle" style="margin-bottom:1rem;">Agregar producto</h3>
+      <input type="hidden" id="editIndex" value="-1" />
+      <div class="form-group">
+        <label>Descripción del producto</label>
+        <input type="text" id="prodName" placeholder="Ej. Paracetamol 500 mg" />
+      </div>
+      <div class="form-group">
+        <label>Precio de venta ($ MXN)</label>
+        <input type="number" step="0.1" id="prodPrice" placeholder="Ej. 25.00" />
+      </div>
+      <div class="form-group">
+        <label>URL de foto (opcional, si se deja vacío usa ilustración de categoría)</label>
+        <input type="url" id="prodImg" placeholder="https://..." />
+      </div>
+      <div class="form-group">
+        <label>Categoría</label>
+        <select id="prodCat">
+          <option>Medicamentos</option>
+          <option>Gripa y Tos</option>
+          <option>Dolor e Inflamación</option>
+          <option>Antibióticos</option>
+          <option>Estomacales</option>
+          <option>Vitaminas y Sueros</option>
+          <option>Curación</option>
+          <option>Bebés</option>
+          <option>Higiene Personal</option>
+        </select>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:0.5rem; margin-top:1rem;">
+        <button class="btn btn-outline" onclick="closeProductModal()">Cancelar</button>
+        <button class="btn btn-primary" onclick="saveProduct()">Guardar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WHATSAPP_NUMBER = "522821005213"; // Farmacia Niño Doctor - WhatsApp 2821005213
+
+    const DEFAULT_PRODUCTS = [{"name": "A.A Cor Norfenefrina 1g/100ml Gotas", "price": 497.1}, {"name": "ABATELUNGUAS", "price": 2.0}, {"name": "Aceite de Almendras 60ml", "price": 30.0}, {"name": "Aceite de Olivo 60ml", "price": 20.0}, {"name": "Aceite Mennen 50ml", "price": 40.0}, {"name": "Aceite Ricino", "price": 30.0}, {"name": "ACORTRAL SERTRALINA TABLETA 50MG", "price": 60.0}, {"name": "ADEROGYL CON 4 AMPOLLETAS", "price": 121.0}, {"name": "Aderogyl Solucion (retinol,AcidoASCORBICO,ERGOCACIFEROL", "price": 3.3}, {"name": "MG,499.65MG,0.03MG/3ML) $190.00 Adidas Ice Dive", "price": 85.0}, {"name": "Adulto Supositorios Senosiain", "price": 97.0}, {"name": "Advil (Ibuprofeno) Caja 10 Tabletas", "price": 120.0}, {"name": "Aflusil Ibuprofeno Suspension", "price": 50.0}, {"name": "Agrifen Sueltas", "price": 5.0}, {"name": "Agrifen Tabletas", "price": 42.0}, {"name": "Agua Oxigenada 112ml Jaloma", "price": 20.0}, {"name": "Agua Oxigenada 448mL Jaloma", "price": 40.0}, {"name": "Agua Oxigenada Alcomex 125mL", "price": 14.0}, {"name": "Agua Oxigenada Alcomex 250mL", "price": 30.0}, {"name": "ALBENDAZOL SUSPENCION 2G/100ML", "price": 17.0}, {"name": "ALBENDAZOL TABLETAS 200MG CAJA CON 6 TABLETAS", "price": 35.0}, {"name": "Alcohol Purodecaña Rojo 800ml", "price": 70.0}, {"name": "Alcohol96purodecaña 200ml", "price": 35.0}, {"name": "Alcohol96purodecaña110ml", "price": 20.0}, {"name": "Alcoholetilico 1litro", "price": 105.0}, {"name": "Alderan (losartan) 50mg Tabletas", "price": 75.0}, {"name": "Algidol (Ibuprofeno) 200mg Cápsulas", "price": 27.0}, {"name": "Algidol (Ibuprofeno)Cápsulas 600mg", "price": 44.3}, {"name": "Algidol(Ibuprofeno) 400mg Cápsulas", "price": 30.0}, {"name": "Algodón 10g Jaloma", "price": 10.0}, {"name": "Algodón 3g Jaloma", "price": 5.0}, {"name": "Algodon Jaloma 100g", "price": 38.0}, {"name": "ALIN DEXAMETASONA SOLUCION 8MG/2ML INYECTABLE", "price": 106.0}, {"name": "AlkaSeltzer Caja c100 Sueltos", "price": 10.0}, {"name": "Alli-Tripe (Dolor Neuropático-Muscular-Articular)", "price": 226.0}, {"name": "Alphalock-Tamsulosina 20 Caps", "price": 61.0}, {"name": "Amcef I.M (Ceftriaxona)Solución 1g Inyectable", "price": 50.0}, {"name": "Amcef I.M(ceftriaxona)Solución 500mg Inyectable", "price": 45.0}, {"name": "Amdory (lansoprazol) Capsula 30 Mg", "price": 75.0}, {"name": "Amifarin -Dicloxacilina 500 Mg 20 Capsulas", "price": 70.5}, {"name": "AMIFARIN DICLOXACILINA 500MG 12 CAPSULAS", "price": 58.0}, {"name": "Amikacina Solucion 100mg/2ml Pediatrico Inyectable", "price": 32.9}, {"name": "Ammens 180ml", "price": 80.0}, {"name": "AMMENS Talco Original 125g", "price": 50.0}, {"name": "Amoxicilina", "price": 35.0}, {"name": "Ampicilina (500mg Tableta)", "price": 50.0}, {"name": "Ampicilina 500 Mg Inyectable", "price": 41.0}, {"name": "Ampigrin (clorgeramina-Amantadina-Paracetamol) Capsulas 3mg, 5omg, 300mg", "price": 70.0}, {"name": "Ampigrin Adulto Inyectable 500 Mg", "price": 137.5}, {"name": "Ampigrin Ampicilina Solucion 250 Mg Infantil Inyectable", "price": 125.5}, {"name": "Animalin Vitamina A D C Gotas", "price": 50.0}, {"name": "Antiflu-Des Caja 24 Cápsulas", "price": 170.0}, {"name": "ANTIFLU-DES PEDIATRICO AMANTADINA, CLORFENAMINA, PARACETAMOL", "price": 220.0}, {"name": "ANTIFLU-DESJR AMANTADINA, CLORFENAMINA,PARACETAMOL INFANTIL", "price": 178.0}, {"name": "ARDOSONS INDOMETACINA,BETAMETASONA,METOCARBAMOL", "price": 80.0}, {"name": "ARGEMOL SULFATIAZIDA CREMA 1%", "price": 66.5}, {"name": "ARIFLAM DICLOFENACO 100 MG", "price": 20.0}, {"name": "ARIFLAM FORTE DICLOFENACO/COMPLEJO B 30 TABLETAS", "price": 65.0}, {"name": "Aspirina Caja c40", "price": 80.0}, {"name": "Aspirina Efervescente Acido Acetilsalicilico Tableta 500mg", "price": 5.0}, {"name": "Aspirina Efervescente Caja 12Tabletas", "price": 50.0}, {"name": "Aspirina(acido Acetilsalicilico) Tableta 500 Mg Suelta", "price": 5.0}, {"name": "ATCAR ATORVASTATINA TABLETA 20 MG", "price": 31.5}, {"name": "ATORLIP , ATORVASTATINA TABLETAS 40MG", "price": 82.5}, {"name": "Atorvastatina 20 Mg", "price": 49.0}, {"name": "AVAPENA (CLOROPIRAMINA TABLETA 25 MG)", "price": 320.0}, {"name": "Avapena (Cloropiramina) Tableta Suelta 25mg", "price": 25.0}, {"name": "AVAPENA CLOROPIRAMIDA 20 MG/2ML INYECTABLE SUELTAS", "price": 85.0}, {"name": "Avapena Suelta", "price": 18.0}, {"name": "AXE Dark Temptation XL", "price": 98.0}, {"name": "Axe EPIC FRESH", "price": 82.0}, {"name": "AXE Excite 48h", "price": 70.0}, {"name": "Axe Fusion Fragancia+Frescura", "price": 78.0}, {"name": "Axe Gold Temptation", "price": 70.0}, {"name": "Axe Icechill Desodorante Bodyspray", "price": 75.0}, {"name": "Axe Intense Desodorante Bodyspray", "price": 75.0}, {"name": "Axe Kilo", "price": 75.0}, {"name": "AXE MegaLATA XL Apollo", "price": 98.0}, {"name": "Axe YOUNG", "price": 70.0}, {"name": "BACTROPIN 80 MG SUELTAS", "price": 5.0}, {"name": "Bactropin Trimetropima/Sulfametopxasol 40mg,200mg/5ml", "price": 55.0}, {"name": "Bactropin -Trimetropima,Sulfametoxasol 160mg,800mg Tabletas", "price": 61.0}, {"name": "Bactropin -Trimetropima,Sulfametoxasol 80mg/400mg Tabletas", "price": 50.0}, {"name": "Barmicil Compuesto Crema (Betametasona,Clotrimazol,Gentamicina)50mg,01g,0.1g", "price": 38.0}, {"name": "Bebe Supositorios Senosiain", "price": 96.0}, {"name": "BEDOYECTA CAPSULAS, COMPLEJO B, ACIDO FOLICO, VITAMINACY RUTINA", "price": 347.0}, {"name": "Bedoyecta Tri (Hidroxocobalamina-Tiamina-Piridoxina)Solución 10,000mcg,100mg,50mg/2mL Inyectable $430.00 Bencilpenicilina COMP Suspensión 1200000 UI Inyectable", "price": 58.0}, {"name": "BENZAL CUIDADO INTIMO FEMENINO", "price": 100.0}, {"name": "Benzatina Bencilpenicilina 1200 Ui", "price": 40.0}, {"name": "BENZATINA BVENCILPENICILINA", "price": 40.0}, {"name": "Bepanthen(Dexpanthenol)Pomada 5% Cutánea", "price": 102.0}, {"name": "Biberón 120mL Evenflo 4oz", "price": 26.0}, {"name": "Biberón 120mL Evenflo De 4onzas", "price": 26.0}, {"name": "BIBERON ADORABLE 40OZ", "price": 30.0}, {"name": "BIBERON EVENFLO 73", "price": 35.0}, {"name": "BIE BYTES! REPELENTE", "price": 103.6}, {"name": "BIO ELECTRO", "price": 137.0}, {"name": "BIOERTER ERITROMICINA SUSPENSION 250MG/5ML", "price": 71.0}, {"name": "BIOMESINA COMPUESTA BULTILBROMURO DEHIOSINA/METAMIZOL SODICO", "price": 42.0}, {"name": "Biomesina Hioscina Tabletas 10mg Sueltas", "price": 5.0}, {"name": "Biomesina Hiosina 10 Mg Tabletas C/10", "price": 35.0}, {"name": "Biotril Eritromicina Tabletas 500 Mg", "price": 68.0}, {"name": "Bipalver Pregabalina", "price": 130.0}, {"name": "Bisturi#10anmidern", "price": 10.0}, {"name": "BLENDOX (Clorferamina) 50mg/100mL Jarabe", "price": 32.0}, {"name": "Blendox-Maleatodeclorfenamina", "price": 35.0}, {"name": "Blumen Kids Bob Esponja Shampoo 3 En 1", "price": 68.0}, {"name": "BROGAL T AMBROXOL/ DEXTROMETORFANO SOLUCION ADULTO", "price": 75.0}, {"name": "BROGAL T AMBROXOL/DEXTROMETORFANO SOLUCION INFANTIL", "price": 70.0}, {"name": "Brupen Ampicilina 250/5ml", "price": 42.0}, {"name": "Brut Clasic", "price": 66.0}, {"name": "Brysbal (Ibuprofeno-Cfeína) 400mg/100mg", "price": 45.0}, {"name": "BUSCAPINA C/12", "price": 100.0}, {"name": "BUSCAPINA SUELTA", "price": 10.0}, {"name": "Busconet(Metamizol Sódico-Hioscina)Tableta 250mg,10mg", "price": 74.0}, {"name": "Butilhiosina Tableta 10 Mg", "price": 35.0}, {"name": "Cafiaspirina Caja c40", "price": 80.0}, {"name": "Cafiaspirina Forte Suelta Par", "price": 16.0}, {"name": "Cafiaspirina Sueltas", "price": 5.0}, {"name": "Caltrón 600+D (Calcio-Ergocalciferol)", "price": 240.0}, {"name": "CANESTEN CLOTRIMAZOL CREMA", "price": 121.0}, {"name": "CANESTEN V 3 DIAS 20 MG CREMA", "price": 203.0}, {"name": "Canesten V 3 Dias Ovulos", "price": 277.2}, {"name": "CAPRICE BRILLOY SUAVIDAD ACEITE DE ARAGAN 750ML", "price": 60.0}, {"name": "Capsiflu Total Capsula", "price": 67.0}, {"name": "Captopril 25mg", "price": 15.0}, {"name": "CARBAMAZEPINA TABLETA 200MG CAJA CON 20 TABLETAS", "price": 45.0}, {"name": "Cariden Deflazacort", "price": 100.0}, {"name": "Cateter Intravenoso Punzocat 19G X3/4 19MM Azul", "price": 23.0}, {"name": "Cefagen(CEFUROXIMA)Suspensión 125mg/5ml PEDIÁTRICA", "price": 105.0}, {"name": "Cefagen(CEFUROXIMA)Suspensión 250mg/5ml", "price": 185.0}, {"name": "Cefagen(CEFUROXIMA)Tableta 250mg", "price": 170.0}, {"name": "Cefagen(CEFUROXIMA)Tableta 500mg", "price": 300.0}, {"name": "Cefalver (CEFALEXINA)Capsula 500mg", "price": 100.0}, {"name": "Cefalver(CEFALEXINA)Suspensión 125mg/5ml", "price": 60.0}, {"name": "Cefalver(CEFALEXINA)Suspensión 250mg/5ml", "price": 60.0}, {"name": "Cefotaxina 1g Inyectable", "price": 46.5}, {"name": "CEFTRIAXONA 1G BEADVANCE", "price": 40.0}, {"name": "Ceftriaxona 1g Inyectable", "price": 40.5}, {"name": "Cepillo Colgate DUO Kids", "price": 55.0}, {"name": "Cepillo Dental Colgate Individual", "price": 22.0}, {"name": "Cepillo Dental Infantil Paw Patrol", "price": 30.0}, {"name": "Cepillo Individual Oral-B", "price": 30.0}, {"name": "CepoBrom(Cefalexina,Bromhexina)Cápsula 500mg-8.782mg", "price": 110.0}, {"name": "CepoBrom(Cefalexina-Bromhexina)Suspensión 250mg/4.39mg/5ml", "price": 110.0}, {"name": "Cirulan(Metoplramida)Solución Oral 400mg", "price": 32.0}, {"name": "Clamoxín 12H(Amoxicilina-Ácido Clavulánico)Tableta 875mg-125mg", "price": 100.0}, {"name": "Clamoxin Amoxicilina, Acido Clavulanico", "price": 75.0}, {"name": "Clamoxín S(Amoxicilina-Ácido Clavulánico)Suspensión 600mg-42-9mg/5ml", "price": 112.0}, {"name": "Clamoxín(Amoxicilina,Ácido Clavulánico)Suspensión 200mg-28.5mg/5ml", "price": 63.0}, {"name": "Clamoxín(Amoxicilina,Ácido Clavulánico)Suspensión 250mg-62.5mg/5ml", "price": 65.0}, {"name": "Clamoxín(Amoxicilina -Ácido Clavulánico)Suspensión 125mg-31.25mg/5ml", "price": 60.0}, {"name": "Clamoxín(Amoxicilina -Ácido Clavulánico)Tableta 500mg-125mg", "price": 108.0}, {"name": "Clindamicina 600 Mg/4 Ml Solucion Sueltas", "price": 35.0}, {"name": "Clindamicina Neolpharma 300mg/2ml Sueltas", "price": 25.0}, {"name": "Clindamicina Solucion 600mg/4ml Inyectablesuelta", "price": 45.0}, {"name": "Clonazepam 2mg 30tabletas", "price": 250.0}, {"name": "CLORANFENICOL", "price": 72.5}, {"name": "Clotrimazol Dual Ovulos 3 Dias", "price": 72.0}, {"name": "Clotrimazol Ovulos Caja C1", "price": 43.0}, {"name": "COBADEX AMBROXOL, DEXTROMETORFANO SOLUCION INFANTIL", "price": 85.0}, {"name": "COBADEX, AMBROXOLDEXTROMETORFANO ADULTO", "price": 60.0}, {"name": "Colchiquim 1mg", "price": 56.0}, {"name": "Colgate Triple Acción 170mL", "price": 55.0}, {"name": "Colgate Triple Acción Cepillo Dental 50mL", "price": 35.0}, {"name": "Colgate Triple Acción XTRA BLANCURA 50mL", "price": 25.0}, {"name": "Collifrin(Oximetazolina)Solución 0.025% Infantil", "price": 74.0}, {"name": "Collifrin(Oximetazolina)Solución 0.05% Adulto", "price": 84.0}, {"name": "Contac Ultra Sueltas", "price": 12.0}, {"name": "Contac Ultra Tabletas", "price": 60.0}, {"name": "CONVIFER CON HIERRO SOLUCIÓN (Caja Con Frasco 110mL Cuchara Dosificadora)", "price": 100.0}, {"name": "CORTAUÑAS DE MANO CON CADENA MIRADO", "price": 17.0}, {"name": "Crema D COLGATE Triple A 100ml", "price": 40.0}, {"name": "CREMA DE ARNICA SUAVIZANTE 30G", "price": 25.0}, {"name": "Crema Dental Triple A75mL", "price": 35.0}, {"name": "Crema Nivea Express Hydration 400mL", "price": 85.0}, {"name": "Crema Para Peinar Sedal Risos Definidos", "price": 69.0}, {"name": "CUBRE BOCA AMBRIDERN NEGRO", "price": 5.0}, {"name": "CUBREBOCAS AMBRIDERN COLORES", "price": 6.0}, {"name": "CUBREBOCAS INFANTIL AMBIDERM", "price": 4.0}, {"name": "CUBREBOCASAMBRIDERNAZUL", "price": 5.0}, {"name": "DALATINA(CLINDAMICINA) 1G", "price": 90.0}, {"name": "DEBEQUIN-C DEXTROMETORFANO, GUAIFENESINA JARABE 0.15G-1.00G/100ML", "price": 70.0}, {"name": "Derimeton-Clorfenamina 50mg/100ml", "price": 35.0}, {"name": "Desenfriol-D Sueltos", "price": 10.0}, {"name": "Desenfriol-Ito Plus Suelto", "price": 5.0}, {"name": "DesodLady Sped En Gel 65g", "price": 62.0}, {"name": "DesodLdy Speed Stick Bar", "price": 58.0}, {"name": "DesodOld Spice Barra 60g", "price": 70.0}, {"name": "Desodorante Garnier Obao Gamer Sparkling Fresh 150mL", "price": 66.0}, {"name": "Desodorante Garnier OBAO Miss Obao Sexy", "price": 66.0}, {"name": "Desodorante OBAO Dama 65g", "price": 42.0}, {"name": "Desodorante OBAO Dama 65g Frescura Suave", "price": 42.0}, {"name": "Desodorante Old Spice Leña", "price": 70.0}, {"name": "Desodorante Oldspice Wolfthorn", "price": 70.0}, {"name": "Desodorante REXONA Bamboo & Aloe Vera", "price": 68.0}, {"name": "Desodorante Rexona Sexy Bouquet 150Ml", "price": 68.0}, {"name": "DEVIPLAT COPIDOGREL TABLETAS 75MG", "price": 70.0}, {"name": "Dexametasona Pisa", "price": 20.0}, {"name": "DEXAMETASONA SOLUCION INYECTABLE 8MG/2ML", "price": 20.0}, {"name": "DEXNE NASAL FENILEFRINA, DEXAMETAXONA, NEOMICINA SOLUCION 10ML", "price": 75.0}, {"name": "DEXNE OFTALMICO SOLUCION 4ML", "price": 70.0}, {"name": "DICLEOPHEN DICLOXACILINA 500 MG 12 CAPSULAS", "price": 47.0}, {"name": "Dimopen Amoxicilina 500 Mg Capsulas", "price": 40.0}, {"name": "Dimopen Amoxicilina 500mg/5ml", "price": 60.0}, {"name": "Dimopen Amoxicilina Suspension250mg/5ml", "price": 55.0}, {"name": "Dipera-Loperamida 2mg Tabletas Con 12", "price": 20.0}, {"name": "Diurmessel(Furosemida)Tableta 40mg", "price": 38.0}, {"name": "Docsi Clorfenamina", "price": 20.0}, {"name": "Dolo-Neurobión (Complejo B-Tiamina-Piridoxina-Cianocobalamina-Lidocaína- Diclofenaco Sodico) $600.00 DOLONEUROBION ALIVIO DEL DOLO 10 TABLETAS", "price": 217.0}, {"name": "Dolo-Neurobión Forte Caja 30Tabletas", "price": 300.0}, {"name": "DOLO-NEUROBION FORTE(COMPLEJOB(TIAMINA,PIRIDOXINACIANOCOBALAMINA)LIDOCAINA DICLOFENACOSODICO $460.50 Dolo-Neurobión(Alivio Del Dolor-Inflamación)", "price": 315.0}, {"name": "Dolprin Ibuprofeno Suspension 2g/100ml", "price": 53.0}, {"name": "Dolprofen (Ibuprofeno)Tableta 600mg", "price": 38.7}, {"name": "Dolprofen (Ibuprofeno)Tableto 800mg", "price": 52.0}, {"name": "Dolprofen(Ibuprofeno)Tableta 400mg", "price": 35.0}, {"name": "DOLTRIX(CLONIXINATO DE LISINA, HIOSINA 250MG-10MG)", "price": 100.0}, {"name": "Dolxen (Naproxeno 250) 20 Tabletas", "price": 32.0}, {"name": "DOLXEN NAPROXENO 500", "price": 40.0}, {"name": "Dove Coco Con Vitamina E", "price": 89.0}, {"name": "DOVE INVISIBLECARE VIOLETAY FRESIABLANCA XL", "price": 88.0}, {"name": "Dove NIACINAMIDA 400ML", "price": 85.0}, {"name": "DOVE Rosas Con Vitamina E", "price": 89.0}, {"name": "DOVE SÉRUM CORPORAL 400mL", "price": 140.0}, {"name": "Dove Serum Corporal Piel Seca", "price": 175.0}, {"name": "DOVE TONO UNIFORME", "price": 65.0}, {"name": "DOVE Tono Uniforme Caléndula Con Vitamina E", "price": 89.0}, {"name": "DOVE TONO UNIFORME ORQUIDEAS", "price": 65.0}, {"name": "DOVE TONOUNIFORME ORQUIDEAS Y ACAI XL", "price": 88.0}, {"name": "Dramamine Mareo Tableta Suelta", "price": 8.0}, {"name": "E-400 Capsulas Tocofersolan", "price": 100.0}, {"name": "Ego Force Maderas Ambaradas", "price": 71.5}, {"name": "Electrolit Coco", "price": 27.0}, {"name": "Electrolit Fresa", "price": 27.0}, {"name": "Electrolit Lima-Limon", "price": 27.0}, {"name": "Electrolit Manzana", "price": 27.0}, {"name": "Electrolit Mora Azul", "price": 27.0}, {"name": "Electrolit Ponche De Frutas", "price": 27.0}, {"name": "Electrolit Uva", "price": 27.0}, {"name": "Electrolitos APO Polvo Limón", "price": 15.0}, {"name": "Electrolitos APO Polvo Sabor Manzana", "price": 15.0}, {"name": "Emulsion Adevit", "price": 75.0}, {"name": "Emulsion Scott Cereza 200ml", "price": 140.0}, {"name": "Erispan (Betametasona) 8mg/2mL", "price": 33.7}, {"name": "Erispan Compuesto (loratadina,Betametasona) Tableta 5.00mg-0.25mg", "price": 40.0}, {"name": "Erispan Compuesto (Lortadina,Betametasona)Solucion 100mg/5mg/100ml Pediatrica", "price": 60.0}, {"name": "Erispan Solución 4mg/ML", "price": 60.0}, {"name": "Eritrovier-S -Eritromicina", "price": 105.0}, {"name": "Espadiva Cólicos Menstruales(Hioscina, Ibuprofeno)Tableta 20mg/400mg", "price": 120.0}, {"name": "Espavén Pediátrico(Simeticona)Suspensión Gotas", "price": 305.0}, {"name": "Estomaquil Subsacilato De Bismuto, Hidroxido De Magnecio, Carbonato De Calcio", "price": 155.0}, {"name": "ETERNAL SECRET PROTECTOR SOLAR", "price": 135.0}, {"name": "Eucaliptine Dextrometorfano,Sulfoguayacol", "price": 186.3}, {"name": "EUCALIPTINE GUAYACOL SOLUCION 100MG/ML INYECTABLE SUELTA", "price": 50.0}, {"name": "Exclefin (loperamida) Tabletas 2mg", "price": 20.0}, {"name": "FARMIVER INFANTIL", "price": 37.0}, {"name": "FARMIVER JUNIOR", "price": 41.0}, {"name": "FARMIVER PEDIATRICA", "price": 35.0}, {"name": "Farmiver Quinfamida-Albendazol", "price": 28.6}, {"name": "Fazolin Collins (Nafazolina)Solución 1mg/ML", "price": 70.0}, {"name": "FERRO 4 SUPLEMENTO ALIMENTICIO TABLETAS A BASE DE ARANDANO, VITAMINAS Y HIERRO $98.00 FIDOIN-Q Pediátrico(Ibuprofeno)Suspensión 40mg/mL", "price": 72.0}, {"name": "Figral Sildenafil 100mg", "price": 130.0}, {"name": "Flanax (Naproxeno 275mg) SUELTAS", "price": 15.0}, {"name": "FLANAX 550 SUELTAS", "price": 20.0}, {"name": "FLANAX NAPROXENO TABLETAS 275MG", "price": 233.2}, {"name": "FLAUSIVER DIOSMINA, HESPERIDINA TABLETA 450MG-50MG CAJA CON 20 TABLETAS", "price": 120.0}, {"name": "Flexiver Compuesto (Meloxicam,Metocarbamol) Capsula 15mg-215mg", "price": 90.0}, {"name": "Flexiver Compuesto 15mg-215mg 20 CAPSULAS", "price": 115.0}, {"name": "FLUXACORD(Ciprofloxacino)Tableta 500mg", "price": 75.0}, {"name": "Galaver (Magaldrato,Dimeticona) Gel 80mg/10mg/1ml", "price": 105.0}, {"name": "Galaver (magaldrato,Dimeticona) Gel 8g/1g/100ml", "price": 135.0}, {"name": "GARNIER Clarify Aclara 150mL", "price": 75.0}, {"name": "Garnier Fructis Borrador De Daño", "price": 67.0}, {"name": "Garnier Fructis Borrador De Daño Control Grasa", "price": 67.0}, {"name": "Garnier Fructis Borrador De Daño Control Grasa", "price": 86.0}, {"name": "Garnier Fructis Probioticos Fuerza Shampoo Fortificante 2en 1", "price": 96.0}, {"name": "Garnier OBAO Tatto", "price": 66.0}, {"name": "Gasa Esterilizada 10x10 Quirmex", "price": 5.0}, {"name": "Gel Ego ATTRACTION 200mL", "price": 25.0}, {"name": "Gel EGO BLACK 450g", "price": 70.0}, {"name": "GELCAVIT 9M SUPLEMENTO ALIMENTICIO", "price": 97.0}, {"name": "Gelmicin (betametasona/Gentamicina/clotrimazol)", "price": 38.0}, {"name": "Gelprim (Nifedipino)Cápsulas 10mg", "price": 52.0}, {"name": "Gelubrim 600 (ibuprofeno 600mg)", "price": 56.0}, {"name": "Gelubrín (Ibuprofeno) Cápsula 400mg", "price": 50.0}, {"name": "Genkova -Gentamicina Solucion 80mg/2ml", "price": 70.0}, {"name": "Genkova-Gentamicina 160mg/2ml Inyectable", "price": 105.0}, {"name": "Gentililito Suelto", "price": 10.0}, {"name": "GERIAL B12 ELIXIR", "price": 80.0}, {"name": "Gillete Antibacterial Gel 82g", "price": 96.0}, {"name": "Gillete Power Rush Gel 82g", "price": 96.0}, {"name": "GIMACLAV(Amoxicilina-Ácido Clavulánico)Tableta 500mg/125mg", "price": 100.0}, {"name": "GIMALXINA (Amoxicilina) 500mg Capsula", "price": 42.0}, {"name": "Gimalxina Amoxicilina Suspension 500mg/5ml", "price": 65.0}, {"name": "Gliparix", "price": 300.0}, {"name": "Golgate Triple Acción Y Cepillo 75mL", "price": 40.0}, {"name": "GOTA DEX, DEXAMETASONA/NEOMICINA SOLUCION GOTAS 5ML", "price": 45.0}, {"name": "Graneodin C24 Frambuesa", "price": 155.3}, {"name": "Graneodin F Flurbiprofeno Miel-Limon", "price": 187.0}, {"name": "Graneodin Miel Limon C24", "price": 187.0}, {"name": "GraneodínF(Flurbiprofeno) Pastilla 8.75mg Sabor Naranja", "price": 185.0}, {"name": "GUANTE DE LATEX AMBIDERN CONFORT NO ESTERIL", "price": 4.0}, {"name": "GUANTES DE LATEX AMBIDERM ESTERIL", "price": 5.0}, {"name": "GUAYAP-TOL SUELTAS", "price": 6.0}, {"name": "Head & Shoulders Anti-Comezón Super Oferta", "price": 140.0}, {"name": "Head & Shoulders Anti-Frizz 300ml", "price": 82.0}, {"name": "Head & Shoulders Men Con Old Spice 650ml", "price": 220.0}, {"name": "HEAD&SHOULDERS HIDRATACION 650 ML", "price": 135.0}, {"name": "Head&shoulders Hidrtacion Aceite De Coco 180ml", "price": 50.0}, {"name": "HEAD&SHOULDERS LIMPIEZA RENOVADORA 650 ML", "price": 135.0}, {"name": "Head&shoulders Limpieza Renovadora 90ml", "price": 22.0}, {"name": "HEAD&SHOULDERS MANZANA FRESH 650 ML", "price": 135.0}, {"name": "Head&shoulders Shampoo Control Caspa 90ml", "price": 22.0}, {"name": "Head&shoulders Shapoo Control Caspa 90ml", "price": 22.0}, {"name": "Hierro Dextrán Solución 100mg/2mL Inyectable", "price": 120.0}, {"name": "HIOSCINA CAJA", "price": 60.0}, {"name": "HIOSCINA INYECTABLE", "price": 25.0}, {"name": "Hioscina Solución 20mg/1mL Inyectable SUELTAS", "price": 25.0}, {"name": "Hipoglos (oxido De Zinc Al 15%)", "price": 105.0}, {"name": "HISTIACIL FAM GUAIFENESINA OXOLAMINA ADULTO", "price": 150.9}, {"name": "HISTIACIL FAM INFANTIL", "price": 150.9}, {"name": "HISTIACIL FAM PEDIATRICA", "price": 140.0}, {"name": "HT-BLOC(ondansetrón)Solución 8mg/4mL Inyectable", "price": 122.0}, {"name": "Indacil Clindamicina Capsula 300 Mg", "price": 115.0}, {"name": "Indarzona(Indometacina-Dexametasona)Cápsulas", "price": 124.0}, {"name": "Jabón Clasico Palmolive 100g", "price": 15.0}, {"name": "JABON DE BEBE RICITOS DE ORO MIEL Y ARAGAN", "price": 28.5}, {"name": "Jabon Palmolive Naturals Cereza Y Coco", "price": 25.0}, {"name": "Jabonescudoazul150gr", "price": 25.0}, {"name": "Jabonescudoproteccioneutra110g", "price": 20.0}, {"name": "Jabonescudoproteccionyfrescura110g", "price": 20.0}, {"name": "Jabonescudorosa110grs.", "price": 20.0}, {"name": "Jabonpalmolivenaturalsfrutosdelbosqueyaguadecoco", "price": 25.0}, {"name": "Jabonpalmolivenaturalslavandaycrema", "price": 25.0}, {"name": "Jabonpalmolivenaturalsolivayaloevera", "price": 25.0}, {"name": "Jabonpalmolivenaturalsyoghurtyfrutas", "price": 25.0}, {"name": "Jabonzestaqua", "price": 20.0}, {"name": "Jabonzestaqua135g", "price": 25.0}, {"name": "Jabonzestmen135g", "price": 25.0}, {"name": "Jabonzestneutro135g", "price": 25.0}, {"name": "Jabonzestpepino", "price": 20.0}, {"name": "Jabonzestpepino135g", "price": 25.0}, {"name": "JALOMA ACEITE DE COCO 120 ML", "price": 67.5}, {"name": "Jeringa 10mL Verde NIPRO", "price": 8.0}, {"name": "Jeringa 3ml Azul NIPRO", "price": 4.0}, {"name": "Jeringa 3ml Verde NIPRO", "price": 4.0}, {"name": "Jeringa 5mL Verde NIPRO", "price": 5.0}, {"name": "Jeringa Insulina 0.5Ml NIPRO", "price": 4.0}, {"name": "K-50 BISULFITO SODICO DE MENADIONA SOLUCION 50MG/5ML INYECTABLE", "price": 230.0}, {"name": "Ketorolaco 30mg Suelto", "price": 15.0}, {"name": "Ketorolako Solucion Inyectable 30 Mg", "price": 15.0}, {"name": "Klarix (CLARITROMICINA)Suspensión 250mg/5ml", "price": 200.0}, {"name": "Klarix (CLARITROMICINA)Tableta 500mg", "price": 140.0}, {"name": "KLEEN BEBE JABON CON MANZANILLA", "price": 25.5}, {"name": "Kotex Free Soft C10 Pzas", "price": 25.0}, {"name": "KROBICIN (Claritomicina)Suspensión 250mg/5ml", "price": 230.0}, {"name": "KROBICIN(Claritomicina)Suspensión 125mg/5ml", "price": 135.0}, {"name": "Labello Classic", "price": 80.0}, {"name": "Labello Fresa 47g", "price": 84.0}, {"name": "Ladexgel Paracetamol Loratadina , Dextrometorfano", "price": 50.0}, {"name": "Lady Speed Stick 65g Floral Fresh", "price": 65.0}, {"name": "LADY SPEED STICK ACLARA MANCHS PERLA", "price": 79.0}, {"name": "Lady Speed Stick Cool GREEN 150mL", "price": 79.0}, {"name": "Lady Speed Stick Derma Aclarado 45g", "price": 59.0}, {"name": "Lady Speed Stick Invisible Floral", "price": 79.0}, {"name": "Lady Speed Stick Powder Fresh 150mL", "price": 79.0}, {"name": "LADY Speed Stick Pro5", "price": 70.0}, {"name": "Lady Speed Stick Pro5 45g", "price": 62.0}, {"name": "Lady Speedstick Powderfresh", "price": 70.0}, {"name": "LADYSPEEDSTICK CARBONABSORB AEROSOL", "price": 79.0}, {"name": "LADYSPEEDSTICK COOL AQUA AEROSOL", "price": 79.0}, {"name": "Ladyspeedstick Omega 3", "price": 70.0}, {"name": "Laritol D (loratadina,Fenilefrina) Solucion 50mg-100mg/100ml", "price": 65.0}, {"name": "Laritol EX (loratadina,Ambroxol) Tableta 5mg/30mg", "price": 50.0}, {"name": "Laxacaps Senosidos A Y B", "price": 120.0}, {"name": "Leche Nan 1 1200g", "price": 601.0}, {"name": "Leche Nan 1 800g", "price": 390.0}, {"name": "Leche Nan 2 1200g", "price": 561.0}, {"name": "Leche Nan 2 800g", "price": 369.0}, {"name": "Leche Nan 3 400g", "price": 210.0}, {"name": "Leche Nan 3 800g", "price": 283.5}, {"name": "Leche Nido Kinder 360g", "price": 100.0}, {"name": "Leche Nido Kinder 800g", "price": 189.0}, {"name": "Leche Nido Kinder Pack", "price": 280.0}, {"name": "Lesaclor (aciclovir)", "price": 35.0}, {"name": "Lesaclor Aciclovir 400mg Tabletas", "price": 110.0}, {"name": "Levonogestrel,Etinilestradiol Tableta 0.15mg/0.03mg", "price": 60.0}, {"name": "Levonorgestrel", "price": 40.0}, {"name": "Lincomicina 300mg/ML SUELTA", "price": 18.0}, {"name": "Lincomicina 600mg/2ml Sueltas", "price": 24.0}, {"name": "Lincomicina Solución 600mg/2ml Inyectable", "price": 110.0}, {"name": "Lincomicina Solucion Inyectable 300mg/Ml", "price": 100.0}, {"name": "Lincover (lincomicina) Solucion Inyectable Adulto 600mg/2ml", "price": 105.0}, {"name": "LOMECAN CLOTRIMAZOL 200MG OVULOS", "price": 206.2}, {"name": "Lop Loperamida 2mg", "price": 20.0}, {"name": "LOTRIMIN PREVENT Polvo Desodorante", "price": 85.0}, {"name": "LOTRIMIN PREVENT Polvo Desodorante 160g", "price": 100.0}, {"name": "LOXELL ALBENDAZOL, QUINFAMIDA PEDIATRICA", "price": 136.0}, {"name": "LOXELLNF ALBENDAZOL, QUINFAMIDA TABLETA ADULTOS", "price": 136.0}, {"name": "Macrofurin-Nitrofurantoina Capsulas 100mg", "price": 112.0}, {"name": "MAMILA DE SILICON JALOMA", "price": 10.0}, {"name": "Mascarilla Nebulizador Pediatrica 6mL", "price": 70.0}, {"name": "Mavidol (ketorolako) 10 Mg", "price": 40.0}, {"name": "Mavidol SL(ketorolako) Tabletas 30 Mg", "price": 45.0}, {"name": "Mavidol TR (ketorolako/Tramadol) 10mg/25mg", "price": 90.0}, {"name": "Mavidol TR (ketorolako/Tramadol) 10mg/25mg Sublingual", "price": 70.0}, {"name": "Maviglin (metformina/Gilbenclamida) 500mg/5mg", "price": 101.0}, {"name": "Meclison(Meclizina -Piridoxina)Tabletas 25mg,50mg", "price": 56.0}, {"name": "Meclison(Meclozina -Piridoxina)Solución 8.33mg,16.66mg", "price": 48.0}, {"name": "MEDITEST PRUEBA DE EMBARAZO", "price": 45.0}, {"name": "Mejoral 500 (paracetamol) Tabletas 500 Mg", "price": 72.0}, {"name": "MELIDAM CAPSULAS", "price": 156.0}, {"name": "Melox Plus Cereza", "price": 200.0}, {"name": "MeloxPLUS (Hidróxido De Aluminio -Hidróxido De Magnesio-Dimeticona) Suspensión 3.7g,4.0g,0.5g $185.00 MENAZAN (Nitrato De Miconazol) 20g", "price": 34.0}, {"name": "Mertodol Tintura 40mL", "price": 25.0}, {"name": "Messeldazol (Metronidazol) 500mg", "price": 35.0}, {"name": "METAMIZOL SODICO INYECTABLE CAJA", "price": 50.0}, {"name": "Metamizol Sodico Solucion Inyectable 1g/2ml", "price": 20.0}, {"name": "Metamizol Sódico Solución INYECTABLE SUELTAS", "price": 20.0}, {"name": "Metamizol Sódico Suelto 1g/2mL", "price": 20.0}, {"name": "Metapirona-Metamizolsodico 500 Mg", "price": 15.0}, {"name": "Metformina", "price": 27.0}, {"name": "Metroson (Metronidazol) Suspensión 250mg/5mL", "price": 78.0}, {"name": "Mexapin (Ampicilina) Suspensión 250mg/5mL", "price": 41.0}, {"name": "Mexapin Ampicilina 500 Mg Capsulas", "price": 55.0}, {"name": "Micropor Blanca 1.25cm", "price": 20.0}, {"name": "Micropore 1Pulgada 3M", "price": 40.0}, {"name": "Motilaxil Gotas 7.5mg/Ml", "price": 60.0}, {"name": "Motilaxil-T Picosulfato De Sodio Tabletas 5mg", "price": 40.0}, {"name": "Motilaxiol Solucion 5mg/5ml", "price": 55.0}, {"name": "Motrin Infantil(Ibuprofeno) 2g/100mL Suspensión Sabor Frutas", "price": 325.0}, {"name": "Motrin Pediatrico", "price": 226.0}, {"name": "Motrin Pediátrico(Ibuprofeno) 40mg/1mL Suspensión", "price": 226.0}, {"name": "MUCOANGIN SUELTAS", "price": 7.0}, {"name": "MUCOANGIN-AMBROXOL 18 PASTILLAS", "price": 121.0}, {"name": "NALIXONE(ACIDO NADILIXICO/FENAZOPIRIDINA TABLETAS 500MG/50MG 20 TABLETAS", "price": 145.0}, {"name": "Naproxeno 250 Mg", "price": 30.0}, {"name": "Natrazim Telmisartan80 Mg", "price": 108.0}, {"name": "Naturella Cuidado Nocturno 8 Toallas Extra Largas", "price": 30.0}, {"name": "Nediclon Diclofenaco Tableta 100mg", "price": 20.0}, {"name": "Neokap-Lf(neomicina,Caolin,Pectina) Suspension 0.71g/20g/1.0g/100ml", "price": 74.1}, {"name": "Neo-Melubrina (Metamizol Sódico)Supositorios 300.000mg Infantil", "price": 165.0}, {"name": "Neomelubrina C10(Metamizol Sódico)Tableta 500mg", "price": 120.0}, {"name": "Neo-Melubrina(Metamizol Sódico)Jarabe 250mg/5mL Infantil", "price": 222.0}, {"name": "Nesajar", "price": 145.0}, {"name": "Nesajar Pinavero Dimeticona Capsulas 100mg/300mg", "price": 143.6}, {"name": "Netx Tabs", "price": 46.0}, {"name": "Netx Tabs (tabletas Sueltas)", "price": 5.0}, {"name": "Neuralin(Complejo B-Lidocaína-Dexametasona)Solución Inyectable", "price": 245.0}, {"name": "NEUROBIÓN 30 Tabletas", "price": 300.0}, {"name": "Neurobion Inyectable", "price": 688.0}, {"name": "Next Tabs Sueltas", "price": 5.0}, {"name": "Nineka(Neomicina -Coalín-Pectina)0.733g/10.00g/0.700g/100mL", "price": 54.0}, {"name": "Niño Supositorios Senosiain", "price": 95.0}, {"name": "Nivea BLACK & WHITE 150mL", "price": 79.0}, {"name": "Nivea Crema Anti-Manchas 200ml", "price": 150.0}, {"name": "NIVEA CREMA CORPORAL SOFT MILK 100ML", "price": 40.0}, {"name": "NIVEA CREMA CORPORAL SOFT MILK 220 ML", "price": 55.0}, {"name": "Nivea Crema Efecto Mate", "price": 160.0}, {"name": "Nivea Crema Tono Natural 200ml", "price": 105.0}, {"name": "Nivea Facial 5 (EFECTO-MATE)", "price": 120.0}, {"name": "Nivea Facial 7(ANTI-ARRUGAS)", "price": 90.0}, {"name": "Nivea Men Black & White 150ml", "price": 68.0}, {"name": "NIVEA MEN DEEP DARWOOD", "price": 65.0}, {"name": "Novagon Plantago Psyllium", "price": 180.0}, {"name": "Nuvel Desaodorante Aclarado Ideal", "price": 58.0}, {"name": "Nysmoson´s-V(Metronidazol-Nistatina-Fluocinolona-Ovulo)500mg,100 000 UI,0.5mg", "price": 105.0}, {"name": "OBAO Dermo-Eficacia 65g", "price": 42.0}, {"name": "OBAO DERMO-EFICACIA ANTITRANSPIRANTE DAMA", "price": 60.0}, {"name": "OBAO Desodorante OCEANIC Men", "price": 60.0}, {"name": "OBAO Fresquissima 65g", "price": 42.0}, {"name": "Obao Game", "price": 50.0}, {"name": "Obao Men Active", "price": 60.0}, {"name": "Obao Men GAME INTREPID FRESH", "price": 60.0}, {"name": "OBAO MISS OBAO SEXY 65g", "price": 42.0}, {"name": "Obao Piel Delicada 89g", "price": 66.0}, {"name": "Obao Tatoo Rolon", "price": 50.0}, {"name": "Octrix Glibenclamida 5mg", "price": 20.0}, {"name": "Off Repelente", "price": 130.4}, {"name": "OLD SPICE BARRA ELEGANCE 50G", "price": 77.0}, {"name": "Old Spice Mar Profundo Barra Desodorante", "price": 70.0}, {"name": "Old Spice Rock Legend 93g", "price": 125.0}, {"name": "Oldspice Fresh Barradesodorante", "price": 70.0}, {"name": "Oldspice Leña", "price": 75.0}, {"name": "Otilin (lidocaina,Neomicina) Solucion 2g/0.350g/1 00ml", "price": 75.0}, {"name": "Oxital-C", "price": 84.0}, {"name": "Oxital-C (acido Aascorbico)", "price": 78.0}, {"name": "Palmolive Neutro Balance Crema 450g", "price": 90.0}, {"name": "Palmolive Optims Luminous Repair 700ml", "price": 80.0}, {"name": "Palmolive Optims Vital Keratina Super Reparacion Fuerza Y Brillo 700ml", "price": 80.0}, {"name": "Pantene Bambú Pro-V", "price": 130.0}, {"name": "Pantene BIOTINAMINA B3 ANTICAIDA", "price": 140.0}, {"name": "Pantene Colageno Crema Para Peinar", "price": 100.0}, {"name": "Pantene Kit Keratina Repara & Protege", "price": 185.0}, {"name": "Pantene Restauración Pro-V", "price": 155.0}, {"name": "Pantene Rizos Definidos Pro-V", "price": 135.0}, {"name": "Pañal Absorsec Ch Etspa 2 40pzs", "price": 160.0}, {"name": "Pañal Kleen Absorsec 40 Pzs Etapa 3", "price": 165.0}, {"name": "Pañal Kleen Absorsec Etapa 4 40pzs", "price": 170.0}, {"name": "Pañal Kleen Bebe Absorsec Etapa 6 40 Pzs.", "price": 195.0}, {"name": "Pañal Leen Bebe Absorsec Etapa 5 40pzs.", "price": 185.0}, {"name": "Paracetamol (Supositorio) 300mg 3Supositorios", "price": 50.0}, {"name": "Paracetamol 500 Mg Medley Con 10 Tabletas", "price": 15.0}, {"name": "PARACETAMOL SOLUCION 100 MG PEDIATRICO", "price": 18.0}, {"name": "PASMODIL (Hioscina-Metamizol)Solución 20mg/2.5g Inyectable", "price": 54.0}, {"name": "PASTA DE DIENTES COLGATE MAXIMA PROTECCION ANTICARIES 135 ML", "price": 50.0}, {"name": "PASTA DE DIENTES COLGATE TRIPLE ACCION EMPAQUE FAMILIAR", "price": 50.0}, {"name": "PENIPOT(Bencilpenicilina -Procaínica Con Bencilpenicilina Cristalina)Suspensión 400000 UI Inyectable $40.00 PENIPOT(Bencilpenicilina -Procaínica Con Bencilpenicilina Cristalina)Suspensión 800000 UI Inyectable $45.00 Pensodil-S (Naproxeno-Paracetamol)Supositorios 100mg/200mg", "price": 75.0}, {"name": "Pepto Bismol 118ml", "price": 140.0}, {"name": "Pepto Bismol Plus 118ml", "price": 175.5}, {"name": "Pepto-Bismol Tabletas Masticables Sueltas", "price": 5.0}, {"name": "PERLUDIL ALGESTONA/ESTRADIOL 150MG/10MG/1ML", "price": 85.0}, {"name": "PHARBEN BENZONATATO CAPSULAS 10MG ANTITUSIVO", "price": 45.0}, {"name": "Piremol (Paracetamol) Supositorio 300mg", "price": 50.0}, {"name": "PIREMOL C 6 SUPOSITORIOS", "price": 52.2}, {"name": "Pirinovag Metamizo Sodico 500.00 Mg", "price": 15.0}, {"name": "Plusgel (Hidróxido De Aluminio-Hidróxido De Magnesio-Dimeticona)Suspensión 3.7g,4.0g,0.5g $95.00 POMADA DE LA CAMPANA 19G", "price": 25.0}, {"name": "POPRAM PANTOPRAZOL 40MG 14 CAPS", "price": 42.0}, {"name": "Postday (Levonorgestrel) 1.5", "price": 90.0}, {"name": "Postday Levonorgestrel 0.75mg", "price": 70.0}, {"name": "Prebios (prueba De Embarazo)", "price": 52.0}, {"name": "Precicol (Hioscina-Paracetamol)Solución 2mg-100mg/ml", "price": 60.9}, {"name": "Precicol (Hioscina-Paracetamol)Tableta 10mg/500mg", "price": 108.7}, {"name": "PREGABALINA 28 CAPSULAS", "price": 100.0}, {"name": "Presistin Cisaprida", "price": 65.0}, {"name": "PRESISTIN(CISAPRIDA TABLETAS 10 MG)", "price": 60.0}, {"name": "PROPAM PANTOPRAZOL 40 MG 28 TABLETAS", "price": 71.0}, {"name": "Proxalin Plus Paracetamol, Naproxeno Tabletas", "price": 70.0}, {"name": "Proxalin Plus Suspencion (naproxeno Paracetamol 125 Mg 100 Mg / 5mL)", "price": 95.0}, {"name": "Prudence Clasico Condon", "price": 10.0}, {"name": "Puribel Alopurinol 300mg", "price": 40.0}, {"name": "Pyrena Vick (Paracetamol-Fenilefrina Granulado 500mg-10mg)", "price": 25.0}, {"name": "Queratal Tretinoina Crema", "price": 55.0}, {"name": "Quitadol Paracetamol 500mg Tableta Caja Con 10 Tabletas", "price": 25.0}, {"name": "Quitadol Paracetamol 750mg Tabletas", "price": 20.0}, {"name": "RASTRILLO AZUL GILLETTE PRESTOBARBA 2 ULTRA GRIP", "price": 15.0}, {"name": "RASTRILLO BIC CONFORT 3", "price": 20.0}, {"name": "RASTRILLO PERMASHARP2 AMARILLO", "price": 10.0}, {"name": "Redoxon (acido Ascorbico)", "price": 150.0}, {"name": "Reglusan(GLIBENCLAMIDA) Tableta 5mg", "price": 25.0}, {"name": "Renona Invisible", "price": 75.0}, {"name": "Rexona Antibacterial", "price": 75.0}, {"name": "REXONA ANTITRANSPIRANTE STICK DAMA", "price": 65.0}, {"name": "Rexona Antitranspirantestick", "price": 70.0}, {"name": "Rexona Clinical Aerosol Antibacterial Protección 91g", "price": 98.0}, {"name": "Rexona Clinical Aerosol Antibacterial Protection 150mL", "price": 105.0}, {"name": "Rexona Clinical Aerosol Classic 91g", "price": 98.0}, {"name": "Rexona Clinical Aerosol Extra Dry", "price": 75.0}, {"name": "Rexona Clinical Clean", "price": 96.0}, {"name": "Rexona Clinical Crema 58g XL", "price": 130.0}, {"name": "Rexona Clinical SPORT STRENGTH", "price": 105.0}, {"name": "Rexona Efficient Original", "price": 85.0}, {"name": "Rexona Forest 150ml", "price": 75.0}, {"name": "REXONA MEGA LATA XL POWDER Dry", "price": 97.5}, {"name": "Rexona Tono Perfecto", "price": 68.0}, {"name": "Rexona V8", "price": 70.0}, {"name": "Rexona XTRACOOL 150mL", "price": 75.0}, {"name": "Rexons Fútbol Fanatics", "price": 75.0}, {"name": "Ricitos De Oro Manzanilla 100ml", "price": 48.0}, {"name": "Ricitos De Oro Manzanilla 250ml", "price": 55.0}, {"name": "Ricitos De Oro Manzanilla 400ml", "price": 135.0}, {"name": "Ricitos De Oro Miel & Argán 250ml", "price": 88.0}, {"name": "Ricitos De Oro Miel & Argán 400ml", "price": 104.0}, {"name": "RIDIN ADULTO JARABE DEXTROMETORFANO, GUAIFNESINA, CLORFENAMINA", "price": 62.0}, {"name": "RIDIN PEDIATRICA JARABE DEXTROMETORFANO,GUAIFENESINA, CLORFENAMINA 0.100G.1.0G.0.010G $50.00 Rinomar Niño-Adulto", "price": 255.0}, {"name": "Riopan (Magaldrato, DIMETICONA) Gel 8g/1g/100mL", "price": 419.2}, {"name": "Roixotan Betametasona 4mg/1ml", "price": 37.5}, {"name": "ROSEL AMANTADINA,CLORFENAMINA, PARACETAMOL SOLUCION INFANTIL", "price": 50.0}, {"name": "Rosel-T Amantadina, Clorfenamina, Paracetamol Tabletas", "price": 52.0}, {"name": "Saba Amore Regular Sin Alas 8piezas", "price": 20.0}, {"name": "SABA DIARIOS 90", "price": 61.0}, {"name": "SABA DIARIOS V-FRESH 200ML", "price": 65.0}, {"name": "SABA INVISIBLE 18 DELGADA", "price": 39.0}, {"name": "Saba Tampones V-Compact 10regular", "price": 58.0}, {"name": "SABA TAMPONES V-CONTAC", "price": 72.0}, {"name": "Saba Ultra InvisCAl 10", "price": 35.0}, {"name": "SABILE CRECIMIENTO Y RESTAURACION", "price": 55.0}, {"name": "Sal De Uvas Cajita Sueltas", "price": 6.0}, {"name": "Sarox (Omeprazol) Cápsulas 20mg", "price": 26.2}, {"name": "Sarox Omeprazol Con 28 Caps", "price": 35.0}, {"name": "SAVILE CRECIMIENTO Y RESTAURACION BIOTINA Y SABILA", "price": 55.0}, {"name": "SAVILE DESODORANTE CON SABILA Y AGUA DE ROSAS", "price": 55.0}, {"name": "SAVILE DESODORANTE CON SABILA Y CONCHA NACAR", "price": 55.0}, {"name": "SAVILE FUERZA Y REPARACION KERATINA Y SABILA", "price": 55.0}, {"name": "Secret Fresh Defense Berry Gel", "price": 70.0}, {"name": "Secret Gewl Fresh Defense", "price": 70.0}, {"name": "Secret pH BALANCED LAVENDER 45g", "price": 76.0}, {"name": "Secret POWDER PROTEC COTTON", "price": 76.0}, {"name": "Sedal Brillo Ceramidas", "price": 69.0}, {"name": "Sedal Liso Perfecto Crema P/ Cabello 300ml", "price": 69.0}, {"name": "Sedalmerck Caja C200", "price": 5.0}, {"name": "Shampoo 10ml Headsh Sueltos", "price": 5.0}, {"name": "Shampoo Jonhsons Baby 200ml", "price": 98.0}, {"name": "SHAMPOO MENNEN 200ML", "price": 42.0}, {"name": "SHAMPOO PARA BB NUVEL", "price": 35.0}, {"name": "ShPalmolive Optims 400ml", "price": 58.0}, {"name": "Sibofix-Levocloxacino Tabletas 500mg", "price": 150.0}, {"name": "Silk Hair (Gotas De Seda) Cereza Fresa", "price": 48.0}, {"name": "Sitagliptina 100 Mg", "price": 300.0}, {"name": "Soltadol-Paracetamol 500mg C/10 Tab", "price": 17.0}, {"name": "Solución CS (Cloruro De Sodio) 0.9% Inyectable 1000mL", "price": 70.0}, {"name": "Solución DX-5 (Glucosa) 5% Inyectable 1000ml", "price": 80.0}, {"name": "Solución HT (Solución Hartmann) Inyectable 1000mL", "price": 65.0}, {"name": "Solural Electrolitos Orales Lima-Limón", "price": 25.0}, {"name": "Speedstick Stainguard", "price": 75.0}, {"name": "Stefano Spazio", "price": 78.0}, {"name": "STEFANO TRIUMPH", "price": 78.0}, {"name": "Sterimar", "price": 150.2}, {"name": "STERYX (Finasterida) Tableta Finasrerida 5mg Excipente Cbp 1tableta", "price": 100.0}, {"name": "Stfano Black Fire", "price": 70.0}, {"name": "Suero Solural Uva", "price": 25.0}, {"name": "Suerox Coco", "price": 25.0}, {"name": "Suerox Coco-Piña", "price": 25.0}, {"name": "Suerox Fresa", "price": 25.0}, {"name": "Suerox Fresa-Frutosrojos", "price": 25.0}, {"name": "Suerox Fresa-Kiwi", "price": 25.0}, {"name": "Suerox Lima-Limon", "price": 25.0}, {"name": "Suerox Manzana", "price": 25.0}, {"name": "Suerox Manzanaverde-Limon", "price": 25.0}, {"name": "Suerox Mora Azul-Hiervabuena", "price": 25.0}, {"name": "Suerox Naranja-Mandarina", "price": 25.0}, {"name": "Suerox Naranja-Mango", "price": 25.0}, {"name": "Suerox Uva", "price": 25.0}, {"name": "Suerox Uva-Moraazul", "price": 25.0}, {"name": "SUPRATEX DAC AMBROXOL/LEVODROPROPIZINA SOLUCION 300MG/600MG/100ML", "price": 100.0}, {"name": "Syncol Max Comprimidos", "price": 140.0}, {"name": "Tabcin Active Caja", "price": 107.5}, {"name": "Tabcin Active Capsulas", "price": 90.0}, {"name": "Tabcin Noche Caja 12 Caps", "price": 110.0}, {"name": "Tabcin Noche Sueltas", "price": 16.0}, {"name": "Tabcin Rojas Sueltas", "price": 7.0}, {"name": "Tabcinactive (capsuls Sueltas)", "price": 16.0}, {"name": "Telmisartan 40 Mg Amsa", "price": 62.0}, {"name": "Telmisartan 40mg", "price": 62.0}, {"name": "Telmisartan 80 Mg C/28", "price": 125.0}, {"name": "TELMISARTAN,HIDROCLOROTIAZIDA 80MG/12.5", "price": 130.0}, {"name": "Telmisartan,Hidroclorotiazida 80mg/12.5 Mg C/14", "price": 75.0}, {"name": "Tempire (Paracetamol)Solución 100mg/ML Pediátrica", "price": 50.0}, {"name": "Tempra (paracetamol Tabletas 80 Mg)", "price": 133.5}, {"name": "Tempra Fiebre Dolor Paracetamol 500 Mg Sueltas", "price": 8.0}, {"name": "Tempra Fiebre Dolor(paraceamol 500mg)", "price": 80.0}, {"name": "TEMPRA JARABE 2-11 AÑOS", "price": 185.0}, {"name": "TEMPRA PARACETAMOL", "price": 161.0}, {"name": "Tempra Paracetamol Masticable Infanltil Suelto", "price": 6.0}, {"name": "TENESCAN V (Clotrimazol) Crema 2%", "price": 94.0}, {"name": "Terramicina C 16 Capsulas 500mg", "price": 375.0}, {"name": "Terramicina C 24 125mg Tableta", "price": 315.0}, {"name": "TESALON NIÑOS, TESACOF BROMHEXINA 80MG", "price": 186.0}, {"name": "Tintura De Yodo 40mL", "price": 20.0}, {"name": "Tío Nacho Aclarante Shampoo", "price": 94.0}, {"name": "Tío Nacho Anti-Canas Shampoo", "price": 220.0}, {"name": "Tío Nacho GINSENG Shampoo", "price": 98.0}, {"name": "Toalla Saba Intima C10", "price": 27.0}, {"name": "TOALLITAS HUMEDAS 48 PZS. BEBYTO", "price": 17.0}, {"name": "TOALLITAS HUMEDAS CHICOLASTIC", "price": 30.0}, {"name": "TOALLITAS HUMEDAS KLEEN BEBE SUAVELASTIC", "price": 45.0}, {"name": "TOALLITAS HUMENDAS 120PZS. BEBYTO", "price": 35.0}, {"name": "TOFEL DICLOFENACO/PARACETAMOL", "price": 60.8}, {"name": "Tradol Retard Tramadol 150 Mg", "price": 52.0}, {"name": "Transpore 1PUL", "price": 35.0}, {"name": "Treda Neomicina,Caolin,Pectina 129 Mg, 280mg, 30 Mg Tabletas", "price": 210.0}, {"name": "Treda(Neomicina-Caolín-Pectina)Suspensión 0.733g,10g,0.7g", "price": 210.0}, {"name": "Tribedoce", "price": 40.0}, {"name": "Tribedoce 50000", "price": 105.0}, {"name": "Tribedoce Compuesto", "price": 92.0}, {"name": "Tribedoce Compuesto 30 Grageas", "price": 75.0}, {"name": "Tribedoce Dx", "price": 105.0}, {"name": "TUSILEN PEDIATRICO DEXTROMETORFANO,GUAIFENESINA, PARACETAMOL JARABE", "price": 60.0}, {"name": "UREZOL(Fenazopiridina)Tabletas 100mg", "price": 75.0}, {"name": "Urovec (sulgafametoxasol,Tetraciclina,fenazopiridina)", "price": 108.0}, {"name": "VapoRub Lata Sueltas 12g", "price": 20.0}, {"name": "VASELINA BLANCA 230G", "price": 55.0}, {"name": "VASELINA BLANCA 60G", "price": 25.0}, {"name": "Vaso Recolector De Analisis 100mL", "price": 10.0}, {"name": "VENDA ELASTICA PREMIUM 30 CM", "price": 42.0}, {"name": "VENDA ELASTICA QUIRMEX 15 CM", "price": 25.0}, {"name": "VENDA ELASTICA QUIRMEX 5CM", "price": 15.0}, {"name": "VENDA ELASTICA QUIRMEX 7.5CM", "price": 20.0}, {"name": "Vengesic Grageas Tabletas", "price": 80.0}, {"name": "Vermisen Albendazol", "price": 15.0}, {"name": "Viladol Plus Butilhiosina -Paracetamol", "price": 74.6}, {"name": "Violeta GencJaloma 40ml", "price": 20.0}, {"name": "VISERTRAL CETIRIZINA TABLETAS 10MG CAJA CON 10 TABLETAS", "price": 60.0}, {"name": "VITACILINA ENRIQUECIDA CON VITAMINAS A-D Y E", "price": 80.0}, {"name": "Vitacilina Unguento", "price": 39.0}, {"name": "Vitafusin Solucion Inyectable Adulto", "price": 260.0}, {"name": "VOLFENAC DICLOFENACO SOLUCION 75MG/3ML INYECTABLE CAJA CON", "price": 4.0}, {"name": "AMPOLLETAS CON 3ML $75.00 Volfenac Retard 100mg", "price": 35.0}, {"name": "VOMISIN DIMENHIDRINATO SOLUCION 25MG/ML GOTAS INFANTIL", "price": 75.0}, {"name": "VOMISIN DIMENHIDRINATO TABLETA 50MG CAJA CON 20 TABLETAS", "price": 90.0}, {"name": "Voremi (meclizina,Piridoxina) Solucion Gotas 8.33mg/16mg", "price": 65.0}, {"name": "Vo-Remi(meclizina,Piridoxina) Tabletas 25mg,50mg", "price": 55.0}, {"name": "Vo-Remi(Meclizina-Piridoxina)Solución Inyectable 25mg,50mg", "price": 92.0}, {"name": "VYLKOR(Ondansetrón)Tabletas 8mg", "price": 125.0}, {"name": "WADIL METFORMINA-GILBENCLAMIDA 500/2.5 MG", "price": 48.0}, {"name": "Wamindel (Paracetamol) 100mg/ML Solución Gotas Pediátricas", "price": 30.0}, {"name": "WAMINDEL PARACETAMOL 120 ML", "price": 55.0}, {"name": "XL-3 (Caja) Resfriado Común.", "price": 51.2}, {"name": "XL-3 GRIPA Y TOS (SUELTAS)", "price": 14.0}, {"name": "XL-3 RESFRIADO COMUN (TABLETAS) SUELTAS", "price": 6.0}, {"name": "XL-3 VR (Caja) ANTIVIRAL", "price": 120.0}, {"name": "XL-3 VR (SUELTAS)", "price": 7.5}, {"name": "XL-3 XTRA (Caja) Gripa Y Tos", "price": 95.0}, {"name": "XTREME Atraction 200g", "price": 32.0}, {"name": "XTREME Professional 500g", "price": 65.0}];
+
+    function categorize(name) {
+      const n = name.toLowerCase();
+      if (/amoxi|ampici|ceftri|cefal|cefag|clindam|dicloxa|eritrom|lincom|trimetrop|bactrop|clari|cipro|fluxa|penip|bencilpen|terramic|azitrom/.test(n)) return "Antibióticos";
+      if (/antiflu|agrifen|xl-3|tabcin|desenfriol|next|netx|cobadex|histiacil|brogal|ridin|yadegal|tusilen|guayap|debequin|vaporub|graneodin|mucoangin|rosel|collifrin|dexne|rinomar|sterimar|pyrena|contac/.test(n)) return "Gripa y Tos";
+      if (/paracetamol|ibuprof|naprox|diclofen|ketorol|metamiz|aspirin|advil|tempra|motrin|flanax|dolxen|ariflam|volfenac|dolo-neuro|dolprin|dolprof|mavidol|buscapin|biomesin|hiosc|cafiaspir|sedalmer|mejoral|quitadol|fidoin|flexiver|ardosons|bio electro|brysbal|espadiva|syncol|viladol|tofel/.test(n)) return "Dolor e Inflamación";
+      if (/electrolit|suerox|solural|aderogyl|bedoyecta|neurobion|tribedoce|redoxon|oxital|vitamina|emulsion|caltron|gelcavit|gerial|ferro|convifer|hierro/.test(n)) return "Vitaminas y Sueros";
+      if (/pepto|alka|riopan|galaver|melox|plusgel|estomaquil|omepraz|pantopraz|lansopraz|loperam|neokap|treda|nineka|albendaz|farmiver|loxell|vermisen|espaven|metoclop|cirulan|senosid|laxacaps|motilax|nesajar|sal de uvas|dramamine|mecliz|vomisin|voremi/.test(n)) return "Estomacales";
+      if (/jeringa|venda|gasa|algod|alcohol|agua oxig|micropor|transpore|bisturi|punzocat|cubre ?boca|guante|vaso recolect|tintura|violeta|mertodol|abateleng|mascarilla nebul/.test(n)) return "Curación";
+      if (/nan |nido |pañal|biber|mamila|toallitas|ricitos|hipoglos|bepanthen|mennen|kleen bebe|blumen/.test(n)) return "Bebés";
+      if (/axe|rexona|dove|old spice|lady speed|obao|secret|nivea|colgate|cepillo|shampoo|pantene|sedal|garnier|head ?& ?should|palmolive|jabon|zest|savile|t[ií]o nacho|rastrillo|gel ego|xtreme|saba|kotex|naturella|labello|brut|adidas|stefano|gillete|caprice|silk hair/.test(n)) return "Higiene Personal";
+      return "Medicamentos";
+    }
+
+    let products = JSON.parse(localStorage.getItem("fnd_products") || "null") || DEFAULT_PRODUCTS.map(p => ({ ...p, cat: p.cat || categorize(p.name) }));
+    let cart = JSON.parse(localStorage.getItem("fnd_cart") || "[]");
+    let activeCat = "Todos";
+    let editing = false;
+
+    const CATEGORY_IMAGES = {
+      "Antibióticos": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%2080%22%3E%3Crect%20width%3D%22120%22%20height%3D%2280%22%20fill%3D%22%23ecfeff%22/%3E%3Crect%20x%3D%2226%22%20y%3D%2224%22%20width%3D%2268%22%20height%3D%2232%22%20rx%3D%2216%22%20fill%3D%22%230f766e%22/%3E%3Cline%20x1%3D%2260%22%20y1%3D%2224%22%20x2%3D%2260%22%20y2%3D%2256%22%20stroke%3D%22%23ccfbf1%22%20stroke-width%3D%224%22/%3E%3Ccircle%20cx%3D%2243%22%20cy%3D%2240%22%20r%3D%226%22%20fill%3D%22%235eead4%22/%3E%3Ccircle%20cx%3D%2277%22%20cy%3D%2240%22%20r%3D%226%22%20fill%3D%22%2399f6e4%22/%3E%3C/svg%3E",
+      "Gripa y Tos": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%2080%22%3E%3Crect%20width%3D%22120%22%20height%3D%2280%22%20fill%3D%22%23f0f9ff%22/%3E%3Crect%20x%3D%2244%22%20y%3D%2214%22%20width%3D%2232%22%20height%3D%2212%22%20rx%3D%223%22%20fill%3D%22%230284c7%22/%3E%3Crect%20x%3D%2236%22%20y%3D%2226%22%20width%3D%2248%22%20height%3D%2240%22%20rx%3D%228%22%20fill%3D%22%2338bdf8%22/%3E%3Crect%20x%3D%2242%22%20y%3D%2236%22%20width%3D%2236%22%20height%3D%2218%22%20rx%3D%224%22%20fill%3D%22%23ffffff%22/%3E%3C/svg%3E",
+      "Dolor e Inflamación": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%2080%22%3E%3Crect%20width%3D%22120%22%20height%3D%2280%22%20fill%3D%22%23fff1f2%22/%3E%3Ccircle%20cx%3D%2248%22%20cy%3D%2240%22%20r%3D%2218%22%20fill%3D%22%23e11d48%22/%3E%3Ccircle%20cx%3D%2274%22%20cy%3D%2240%22%20r%3D%2214%22%20fill%3D%22%23fb7185%22/%3E%3Cpath%20d%3D%22M48%2031v18M39%2040h18%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.5%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E",
+      "Vitaminas y Sueros": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%2080%22%3E%3Crect%20width%3D%22120%22%20height%3D%2280%22%20fill%3D%22%23fefce8%22/%3E%3Crect%20x%3D%2242%22%20y%3D%2216%22%20width%3D%2236%22%20height%3D%2248%22%20rx%3D%2210%22%20fill%3D%22%23eab308%22/%3E%3Crect%20x%3D%2248%22%20y%3D%2210%22%20width%3D%2224%22%20height%3D%228%22%20rx%3D%223%22%20fill%3D%22%23ca8a04%22/%3E%3Cpath%20d%3D%22M60%2028l5%2010h-10z%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E",
+      "Estomacales": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%2080%22%3E%3Crect%20width%3D%22120%22%20height%3D%2280%22%20fill%3D%22%23f0fdf4%22/%3E%3Crect%20x%3D%2238%22%20y%3D%2220%22%20width%3D%2244%22%20height%3D%2244%22%20rx%3D%228%22%20fill%3D%22%2316a34a%22/%3E%3Crect%20x%3D%2244%22%20y%3D%2232%22%20width%3D%2232%22%20height%3D%2218%22%20rx%3D%223%22%20fill%3D%22%23dcfce7%22/%3E%3C/svg%3E",
+      "Curación": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%2080%22%3E%3Crect%20width%3D%22120%22%20height%3D%2280%22%20fill%3D%22%23f8fafc%22/%3E%3Crect%20x%3D%2228%22%20y%3D%2228%22%20width%3D%2264%22%20height%3D%2224%22%20rx%3D%226%22%20fill%3D%22%230d9488%22/%3E%3Crect%20x%3D%2252%22%20y%3D%2228%22%20width%3D%2216%22%20height%3D%2224%22%20fill%3D%22%23ccfbf1%22/%3E%3Ccircle%20cx%3D%2238%22%20cy%3D%2240%22%20r%3D%222.5%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2282%22%20cy%3D%2240%22%20r%3D%222.5%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E",
+      "Bebés": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%2080%22%3E%3Crect%20width%3D%22120%22%20height%3D%2280%22%20fill%3D%22%23eff6ff%22/%3E%3Crect%20x%3D%2246%22%20y%3D%2226%22%20width%3D%2228%22%20height%3D%2238%22%20rx%3D%228%22%20fill%3D%22%2360a5fa%22/%3E%3Crect%20x%3D%2250%22%20y%3D%2214%22%20width%3D%2220%22%20height%3D%2212%22%20rx%3D%224%22%20fill%3D%22%232563eb%22/%3E%3Crect%20x%3D%2250%22%20y%3D%2240%22%20width%3D%2220%22%20height%3D%2216%22%20rx%3D%223%22%20fill%3D%22%23dbeafe%22/%3E%3C/svg%3E",
+      "Higiene Personal": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%2080%22%3E%3Crect%20width%3D%22120%22%20height%3D%2280%22%20fill%3D%22%23faf5ff%22/%3E%3Crect%20x%3D%2240%22%20y%3D%2224%22%20width%3D%2240%22%20height%3D%2242%22%20rx%3D%2210%22%20fill%3D%22%239333ea%22/%3E%3Crect%20x%3D%2254%22%20y%3D%2212%22%20width%3D%2212%22%20height%3D%2212%22%20rx%3D%222%22%20fill%3D%22%237e22ce%22/%3E%3Ccircle%20cx%3D%2260%22%20cy%3D%2245%22%20r%3D%229%22%20fill%3D%22%23f3e8ff%22/%3E%3C/svg%3E",
+      "Medicamentos": "data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20120%2080%22%3E%3Crect%20width%3D%22120%22%20height%3D%2280%22%20fill%3D%22%23f0fdfa%22/%3E%3Crect%20x%3D%2234%22%20y%3D%2220%22%20width%3D%2252%22%20height%3D%2240%22%20rx%3D%228%22%20fill%3D%22%230f766e%22/%3E%3Cpath%20d%3D%22M60%2029v22M49%2040h22%22%20stroke%3D%22%23fff%22%20stroke-width%3D%224%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E"
+    };
+
+    const CATEGORIES = ["Todos", "Medicamentos", "Gripa y Tos", "Dolor e Inflamación", "Antibióticos", "Estomacales", "Vitaminas y Sueros", "Curación", "Bebés", "Higiene Personal"];
+
+    function saveState() {
+      localStorage.setItem("fnd_products", JSON.stringify(products));
+      localStorage.setItem("fnd_cart", JSON.stringify(cart));
+    }
+
+    function renderPills() {
+      const wrap = document.getElementById("catPills");
+      wrap.innerHTML = CATEGORIES.map(c =>
+        `<button class="pill ${c === activeCat ? 'active' : ''}" onclick="setCat('${c}')">${c}</button>`
+      ).join("");
+    }
+
+    function setCat(c) {
+      activeCat = c;
+      renderPills();
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const filtered = products
+        .map((p, idx) => ({ ...p, idx }))
+        .filter(p => (activeCat === "Todos" || p.cat === activeCat) && (!q || p.name.toLowerCase().includes(q)));
+
+      document.getElementById("resultCount").textContent = `${filtered.length} producto${filtered.length === 1 ? '' : 's'}`;
+      const grid = document.getElementById("productGrid");
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div style="grid-column:1/-1; text-align:center; padding:2rem; color:var(--muted);">No se encontraron productos con esa búsqueda.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => `
+        <article class="card">
+          <div>
+            <img class="card-img" src="${p.img || CATEGORY_IMAGES[p.cat] || CATEGORY_IMAGES.Medicamentos}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.src=CATEGORY_IMAGES['Medicamentos']" />
+            <span class="card-cat">${p.cat}</span>
+            <h3 class="card-title">${escapeHtml(p.name)}</h3>
+          </div>
+          <div>
+            <div class="card-footer">
+              <span class="price">$${Number(p.price).toFixed(2)}</span>
+              <button class="btn btn-primary" style="padding:0.4rem 0.75rem; font-size:0.82rem;" onclick="addToCart(${p.idx})">Agregar</button>
+            </div>
+            <div class="edit-controls">
+              <button class="btn btn-outline" style="flex:1; justify-content:center; padding:0.35rem; font-size:0.8rem;" onclick="openProductModal(${p.idx})">Editar</button>
+              <button class="btn btn-accent" style="flex:1; justify-content:center; padding:0.35rem; font-size:0.8rem;" onclick="deleteProduct(${p.idx})">Eliminar</button>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+    }
+
+    function addToCart(idx) {
+      const p = products[idx];
+      const existing = cart.find(i => i.name === p.name);
+      if (existing) existing.qty += 1;
+      else cart.push({ name: p.name, price: p.price, qty: 1 });
+      saveState();
+      updateCartUI();
+    }
+
+    function updateQty(i, delta) {
+      cart[i].qty += delta;
+      if (cart[i].qty <= 0) cart.splice(i, 1);
+      saveState();
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById("cartCount").textContent = count;
+      document.getElementById("cartTotal").textContent = `$${total.toFixed(2)}`;
+      const wrap = document.getElementById("cartItems");
+      if (!cart.length) {
+        wrap.innerHTML = `<p style="color:var(--muted); text-align:center; margin-top:2rem;">Tu carrito está vacío.</p>`;
+        return;
+      }
+      wrap.innerHTML = cart.map((item, i) => `
+        <div class="cart-item">
+          <div style="flex:1;">
+            <div style="font-size:0.88rem; font-weight:600;">${escapeHtml(item.name)}</div>
+            <div style="font-size:0.8rem; color:var(--muted);">$${item.price.toFixed(2)} c/u</div>
+          </div>
+          <div class="qty-ctrl">
+            <button class="qty-btn" onclick="updateQty(${i}, -1)">-</button>
+            <span style="min-width:20px; text-align:center; font-weight:600;">${item.qty}</span>
+            <button class="qty-btn" onclick="updateQty(${i}, 1)">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openCart() {
+      document.getElementById("backdrop").classList.add("open");
+      document.getElementById("cartDrawer").classList.add("open");
+    }
+    function closeCart() {
+      document.getElementById("backdrop").classList.remove("open");
+      document.getElementById("cartDrawer").classList.remove("open");
+    }
+
+    function sendWhatsApp() {
+      if (!cart.length) return alert("Agrega al menos un producto.");
+      const lines = cart.map(i => `• ${i.qty}x ${i.name} ($${(i.price*i.qty).toFixed(2)})`).join("\n");
+      const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const msg = `Hola Farmacia Niño Doctor, quisiera pedir:\n\n${lines}\n\nTotal estimado: $${total.toFixed(2)}`;
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    function toggleEditMode() {
+      editing = !editing;
+      document.body.classList.toggle("editing", editing);
+      document.getElementById("toggleEditBtn").textContent = editing ? "Salir de Editor" : "Modo Editor";
+    }
+
+    function openProductModal(idx = -1) {
+      document.getElementById("editIndex").value = idx;
+      if (idx >= 0) {
+        document.getElementById("modalTitle").textContent = "Editar producto";
+        document.getElementById("prodName").value = products[idx].name;
+        document.getElementById("prodPrice").value = products[idx].price;
+        document.getElementById("prodCat").value = products[idx].cat;
+        document.getElementById("prodImg").value = products[idx].img || "";
+      } else {
+        document.getElementById("modalTitle").textContent = "Nuevo producto";
+        document.getElementById("prodName").value = "";
+        document.getElementById("prodPrice").value = "";
+        document.getElementById("prodCat").value = "Medicamentos";
+        document.getElementById("prodImg").value = "";
+      }
+      document.getElementById("productModal").classList.add("open");
+    }
+
+    function closeProductModal() {
+      document.getElementById("productModal").classList.remove("open");
+    }
+
+    function saveProduct() {
+      const idx = parseInt(document.getElementById("editIndex").value, 10);
+      const name = document.getElementById("prodName").value.trim();
+      const price = parseFloat(document.getElementById("prodPrice").value);
+      const cat = document.getElementById("prodCat").value;
+      const img = document.getElementById("prodImg").value.trim();
+      if (!name || isNaN(price)) return alert("Ingresa una descripción y un precio válidos.");
+      const item = img ? { name, price, cat, img } : { name, price, cat };
+      if (idx >= 0) products[idx] = item;
+      else products.unshift(item);
+      saveState();
+      closeProductModal();
+      renderProducts();
+    }
+
+    function deleteProduct(idx) {
+      if (!confirm(`¿Eliminar "${products[idx].name}"?`)) return;
+      products.splice(idx, 1);
+      saveState();
+      renderProducts();
+    }
+
+    function exportCatalogJSON() {
+      const blob = new Blob([JSON.stringify(products, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "catalogo-farmacia-nino-doctor.json";
+      a.click();
+    }
+
+
+    function exportUpdatedHTML() {
+      const serialized = JSON.stringify(products);
+      let docHtml = document.documentElement.outerHTML;
+      docHtml = docHtml.replace(/const DEFAULT_PRODUCTS = \[.*?\];/s, "const DEFAULT_PRODUCTS = " + serialized + ";");
+      const blob = new Blob(["<!DOCTYPE html>\n" + docHtml], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "index.html";
+      a.click();
+    }
+
+    function resetCatalog() {
+      if (!confirm("¿Restaurar el catálogo original? Se perderán las ediciones locales.")) return;
+      localStorage.removeItem("fnd_products");
+      products = DEFAULT_PRODUCTS.map(p => ({ ...p, cat: p.cat || categorize(p.name) }));
+      renderProducts();
+    }
+
+    renderPills();
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
